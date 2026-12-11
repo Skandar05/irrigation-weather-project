@@ -1,0 +1,32 @@
+
+# Java
+*.class
+*.jar
+*.war
+
+# Maven
+target/
+
+# IDE
+.classpath
+.project
+.settings/
+.idea/
+.vscode/
+
+# Angular
+node_modules/
+dist/
+.angular/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
