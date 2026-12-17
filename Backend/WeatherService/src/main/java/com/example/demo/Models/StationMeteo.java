@@ -23,6 +23,7 @@ public class StationMeteo {
     @Size(min = 2, max = 100,
           message = "Le nom doit contenir entre 2 et 100 caractères")
     @Column(nullable = false, length = 100)
+    
     private String nom;
 
     @NotNull(message = "La latitude est obligatoire")

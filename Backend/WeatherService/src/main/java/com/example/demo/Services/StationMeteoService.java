@@ -27,12 +27,7 @@ public class StationMeteoService {
     // Get station by ID
     public StationMeteo GetStation(Long id) {
 
-        return smRepo.findById(id).orElseThrow(() ->
-                new ResponseStatusException(
-                        HttpStatus.NOT_FOUND,
-                        "Station meteo not found"
-                )
-        );
+        return smRepo.findById(id).get();
     }
 
     // Add station
