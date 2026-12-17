@@ -26,10 +26,13 @@ public class StationMeteoService {
 
     // Get station by ID
     public StationMeteo GetStation(Long id) {
-
-        return smRepo.findById(id).get();
+        return smRepo.findById(id).orElseThrow(() ->
+            new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Station meteo not found"
+            )
+        );
     }
-
     // Add station
     public ResponseEntity<String> Add(StationMeteo s) {
 
@@ -61,15 +64,14 @@ public class StationMeteoService {
     // Delete station
     public ResponseEntity<String> deleteStation(Long id) {
 
-        smRepo.findById(id).ifPresentOrElse(
-                s -> smRepo.deleteById(id),
-                () -> {
-                    throw new ResponseStatusException(
-                            HttpStatus.NOT_FOUND,
-                            "Station meteo not found"
-                    );
-                }
+        smRepo.findById(id).orElseThrow(() ->
+            new ResponseStatusException(
+                HttpStatus.NOT_FOUND,
+                "Station meteo not found"
+            )
         );
+
+        smRepo.deleteById(id);
 
         return ResponseEntity.ok("Station deleted successfully");
     }
