@@ -80,11 +80,21 @@ public class PrevisionService {
                 )
         );
 
+        StationMeteo station = smRepo.findById(previsionDto.stationId())
+                .orElseThrow(() ->
+                        new ResponseStatusException(
+                                HttpStatus.NOT_FOUND,
+                                "Station meteo not found"
+                        )
+                );
+
         p.setDate(previsionDto.date());
         p.setTemperatureMax(previsionDto.temperatureMax());
         p.setTemperatureMin(previsionDto.temperatureMin());
         p.setPluiePrevue(previsionDto.pluiePrevue());
         p.setVent(previsionDto.vent());
+
+        p.setStationMeteo(station);
 
         pRepo.save(p);
 
