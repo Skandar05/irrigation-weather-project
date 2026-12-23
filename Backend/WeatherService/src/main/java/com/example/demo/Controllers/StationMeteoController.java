@@ -41,12 +41,8 @@ public class StationMeteoController {
 
     // Add a new station
     @PostMapping("/create")
-    public ResponseEntity<String> create(
-            @Valid @RequestBody StationMeteoDto s) {
-
-        StationMeteo station = StationMeteoDto.toEntity(s);
-
-        return ss.Add(station);
+    public ResponseEntity<String> create(@Valid @RequestBody StationMeteoDto s) {
+        return ss.Add(StationMeteoDto.toEntity(s));
     }
 
     // Update station
@@ -54,14 +50,12 @@ public class StationMeteoController {
     public ResponseEntity<String> update(
             @PathVariable Long id,
             @Valid @RequestBody StationMeteoDto s) {
-
         return ss.update(id, s);
     }
 
     // Delete station
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
-
         return ss.deleteStation(id);
     }
 }

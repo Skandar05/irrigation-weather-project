@@ -15,7 +15,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import jakarta.validation.Valid;
 
-import com.example.demo.Models.JournalArrosage;
 import com.example.demo.Services.JournalArrosageService;
 import com.example.demo.Dto.JournalArrosageDto;
 
@@ -50,43 +49,26 @@ public class JournalArrosageController {
         );
     }
 
-    // Ajouter un journal à un programme
+ // Add journal to a programme
     @PostMapping("/create/{programmeId}")
-    public ResponseEntity<JournalArrosageDto> create(
+    public ResponseEntity<String> create(
             @PathVariable Long programmeId,
             @Valid @RequestBody JournalArrosageDto j) {
-
-        JournalArrosage journal =
-                js.Add(JournalArrosageDto.toEntity(j), programmeId);
-
-        return ResponseEntity.ok(
-                JournalArrosageDto.toDto(journal)
-        );
+        return js.Add(JournalArrosageDto.toEntity(j), programmeId);
     }
 
-    // Modifier un journal
+ // Update journal
     @PutMapping("/update/{id}/{programmeId}")
-    public ResponseEntity<JournalArrosageDto> update(
+    public ResponseEntity<String> update(
             @PathVariable Long id,
             @PathVariable Long programmeId,
             @Valid @RequestBody JournalArrosageDto j) {
-
-        JournalArrosage journal =
-                js.Update(id, JournalArrosageDto.toEntity(j), programmeId);
-
-        return ResponseEntity.ok(
-                JournalArrosageDto.toDto(journal)
-        );
+                return js.Update(id, JournalArrosageDto.toEntity(j), programmeId);
     }
 
     // Supprimer un journal
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
-
-        js.Delete(id);
-
-        return ResponseEntity.ok(
-                "Journal d'arrosage deleted successfully"
-        );
+        return js.Delete(id);
     }
 }

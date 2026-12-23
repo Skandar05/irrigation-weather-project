@@ -42,15 +42,8 @@ public class ProgrammeArrosageController {
 
     // Ajouter un programme
     @PostMapping("/create")
-    public ResponseEntity<ProgrammeArrosageDto> create(
-            @Valid @RequestBody ProgrammeArrosageDto p) {
-
-        ProgrammeArrosage programme =
-                ps.Add(ProgrammeArrosageDto.toEntity(p));
-
-        return ResponseEntity.ok(
-                ProgrammeArrosageDto.toDto(programme)
-        );
+    public ResponseEntity<String> create(@Valid @RequestBody ProgrammeArrosageDto p) {
+    	return ps.Add(ProgrammeArrosageDto.toEntity(p));
     }
 
     // Modifier un programme
@@ -70,11 +63,6 @@ public class ProgrammeArrosageController {
     // Supprimer un programme
     @DeleteMapping("/delete/{id}")
     public ResponseEntity<String> delete(@PathVariable Long id) {
-
-        ps.Delete(id);
-
-        return ResponseEntity.ok(
-                "Programme d'arrosage deleted successfully"
-        );
+    	return ps.Delete(id);
     }
 }

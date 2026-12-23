@@ -52,10 +52,7 @@ public class PrevisionController {
     public ResponseEntity<String> create(
             @PathVariable Long stationId,
             @Valid @RequestBody PrevisionDto p) {
-
-        Prevision prevision = PrevisionDto.toEntity(p);
-
-        return ps.Add(prevision, stationId);
+        return ps.Add(PrevisionDto.toEntity(p), stationId);
     }
 
     // Update forecast
