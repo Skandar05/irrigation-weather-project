@@ -17,12 +17,31 @@ import org.springframework.web.bind.annotation.RestController;
 import jakarta.validation.Valid;
 
 import com.example.demo.Models.Prevision;
+import com.example.demo.Services.OpenMeteoService;
 import com.example.demo.Services.PrevisionService;
 import com.example.demo.Dto.PrevisionDto;
 
 @RestController
 @RequestMapping("/api/Prevision")
 public class PrevisionController {
+	
+	
+	
+
+@Autowired
+private OpenMeteoService openMeteoService;
+
+// Importer les prévisions depuis Open-Meteo
+@GetMapping("/importer/{stationId}")
+public List<PrevisionDto> importerPrevisions(
+        @PathVariable Long stationId) {
+
+    return PrevisionDto.toDtoList(
+            openMeteoService.importerPrevisions(stationId)
+    );
+}
+
+	
 
     @Autowired
     private PrevisionService ps;
